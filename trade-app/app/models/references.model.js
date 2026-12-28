@@ -10,4 +10,7 @@ module.exports = (db) => {
     child.belongsTo(parent, options);
   }
   link(db.category, db.bike, "category_id");
+  link(db.bike, db.rental, "bike_id");
+  link(db.client, db.rental, "client_id");
+  link(db.tariff, db.rental, "tariff_id");
 };
