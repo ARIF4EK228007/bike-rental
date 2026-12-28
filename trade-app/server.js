@@ -15,6 +15,7 @@ app.get("/health", async (req, res) => {
     res.status(503).json({ status: "database unavailable" });
   }
 });
+app.use("/api/goodsgroups", require("./app/routes/goodsgroup.routes"));
 const port = Number(process.env.NODE_DOCKER_PORT || 8080);
 require("./app/init")().then(() => {
   console.log("Synced db.");
@@ -23,3 +24,4 @@ require("./app/init")().then(() => {
   console.error("Database sync failed:", err.message);
   process.exit(1);
 });
+
