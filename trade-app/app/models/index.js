@@ -5,4 +5,6 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
   pool: config.pool, logging: false
 });
 const tutorials = require("./tutorial.model")(sequelize, DataTypes);
-module.exports = { sequelize, tutorials };
+const db = { sequelize, tutorials };
+db.category = require("./category.model")(sequelize, DataTypes);
+module.exports = db;
