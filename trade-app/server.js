@@ -9,8 +9,8 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req, res) => res.json({ message: "Welcome to bike-rental application." }));
 app.get("/health", async (req, res) => {
   try {
-    const count = await db.tutorials.count();
-    res.json({ status: "ok", database: "PostgreSQL", tutorials: count });
+    const count = await db.bike.count();
+    res.json({ status: "ok", database: "PostgreSQL", bikes: count });
   } catch {
     res.status(503).json({ status: "database unavailable" });
   }

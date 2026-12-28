@@ -4,8 +4,7 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
   host: config.HOST, port: config.port, dialect: config.dialect,
   pool: config.pool, logging: false
 });
-const tutorials = require("./tutorial.model")(sequelize, DataTypes);
-const db = { sequelize, tutorials };
+const db = { sequelize };
 db.category = require("./category.model")(sequelize, DataTypes);
 db.bike = require("./bike.model")(sequelize, DataTypes);
 db.client = require("./client.model")(sequelize, DataTypes);

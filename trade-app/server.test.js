@@ -11,5 +11,5 @@ test("Sequelize reads PostgreSQL", async () => {
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.status, "ok");
-  assert.ok(Number.isInteger(body.tutorials));
+  assert.ok(Number.isInteger(body.bikes));
 });
