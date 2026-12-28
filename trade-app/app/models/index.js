@@ -12,4 +12,6 @@ db.tariff = require("./tariff.model")(sequelize, DataTypes);
 db.rental = require("./rental.model")(sequelize, DataTypes);
 db.payment = require("./payment.model")(sequelize, DataTypes);
 require("./references.model")(db);
+db.goodsGroup = require("./goodsgroup.model")(sequelize, DataTypes);
 module.exports = db;
+
