@@ -16,10 +16,10 @@ app.get("/health", async (req, res) => {
   }
 });
 const port = Number(process.env.NODE_DOCKER_PORT || 8080);
-db.sequelize.sync().then(() => {
+require("./app/init")().then(() => {
   console.log("Synced db.");
   app.listen(port, process.env.LISTEN_HOST || "0.0.0.0", () => console.log("Listening on", port));
 }).catch(err => {
-  console.error("Database sync failed:", err.name);
+  console.error("Database sync failed:", err.message);
   process.exit(1);
 });
