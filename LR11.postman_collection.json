@@ -1,0 +1,1619 @@
+{
+  "info": {
+    "name": "Bike rental - LR11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:16868"
+    }
+  ],
+  "item": [
+    {
+      "name": "Hierarchy",
+      "item": [
+        {
+          "name": "POST goodsgroups Group 1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 1\",\n  \"description\": \"Lab 11\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g1\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 1\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 2\",\n  \"description\": \"Lab 11\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g2\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 2\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 2.1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 2.1\",\n  \"description\": \"Lab 11\",\n  \"baseGoodsGroup\": {{g2}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g21\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 2.1\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 2.2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 2.2\",\n  \"description\": \"Lab 11\",\n  \"baseGoodsGroup\": {{g2}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g22\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 2.2\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 2.3",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 2.3\",\n  \"description\": \"Lab 11\",\n  \"baseGoodsGroup\": {{g2}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g23\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 2.3\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 3",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 3\",\n  \"description\": \"Lab 11\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g3\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 3\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 3.1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 3.1\",\n  \"description\": \"Lab 11\",\n  \"baseGoodsGroup\": {{g3}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g31\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 3.1\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST goodsgroups Group 3.2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Group 3.2\",\n  \"description\": \"Lab 11\",\n  \"baseGoodsGroup\": {{g3}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.id)).to.be.true);",
+                  "pm.collectionVariables.set(\"g32\", b.id);pm.test(\"Response data\", () => pm.expect(b.name === \"Group 3.2\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET goodsgroups ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 8).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET goodsgroups/{{g21}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/goodsgroups/{{g21}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.baseGoodsGroup === Number(pm.collectionVariables.get(\"g2\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rental",
+      "item": [
+        {
+          "name": "POST categories ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/categories",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"City\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.category_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"category\", b.category_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET categories ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET categories/{{category}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories/{{category}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.category_id === Number(pm.collectionVariables.get(\"category\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT categories/{{category}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/categories/{{category}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Urban\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.name === \"Urban\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST bikes ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bikes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asset_no\": \"LR11-01\",\n  \"category_id\": {{category}},\n  \"model\": \"City 7\",\n  \"is_ok\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.bike_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"bike\", b.bike_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET bikes ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bikes",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET bikes/{{bike}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bikes/{{bike}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.bike_id === Number(pm.collectionVariables.get(\"bike\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT bikes/{{bike}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/bikes/{{bike}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"City 8\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.model === \"City 8\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST clients ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/clients",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Test Client\",\n  \"phone\": \"+70000000000\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.client_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"client\", b.client_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET clients ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET clients/{{client}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients/{{client}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.client_id === Number(pm.collectionVariables.get(\"client\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT clients/{{client}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/clients/{{client}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+70000000001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.phone === \"+70000000001\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST tariffs ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/tariffs",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic\",\n  \"valid_from\": \"2026-01-01T00:00:00Z\",\n  \"hour_rate\": 150\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.tariff_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"tariff\", b.tariff_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET tariffs ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tariffs",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET tariffs/{{tariff}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tariffs/{{tariff}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.tariff_id === Number(pm.collectionVariables.get(\"tariff\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT tariffs/{{tariff}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/tariffs/{{tariff}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hourly\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.name === \"Hourly\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST rentals ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/rentals",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bike_id\": {{bike}},\n  \"client_id\": {{client}},\n  \"tariff_id\": {{tariff}},\n  \"issued_at\": \"2026-06-12T10:00:00Z\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.rental_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"rental\", b.rental_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET rentals ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rentals",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET rentals/{{rental}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rentals/{{rental}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.rental_id === Number(pm.collectionVariables.get(\"rental\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT rentals/{{rental}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/rentals/{{rental}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"returned_at\": \"2026-06-12T11:15:00Z\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.returned_at === \"2026-06-12T11:15:00.000Z\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST payments ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_id\": {{rental}},\n  \"amount\": 300,\n  \"paid_at\": \"2026-06-12T11:16:00Z\",\n  \"method\": \"card\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(Number.isInteger(b.rental_id)).to.be.true);",
+                  "pm.collectionVariables.set(\"rental\", b.rental_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET payments ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET payments/{{rental}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/{{rental}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.rental_id === Number(pm.collectionVariables.get(\"rental\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT payments/{{rental}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/payments/{{rental}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"cash\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.method === \"cash\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.variables.get('baseUrl') !== 'http://127.0.0.1:16868') pm.execution.skipRequest();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation",
+      "item": [
+        {
+          "name": "POST categories ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/categories",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \" \"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE categories/{{category}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/categories/{{category}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE clients ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clients",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET bikes/0 ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bikes/0",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST payments ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_id\": {{rental}},\n  \"amount\": 50,\n  \"paid_at\": \"2026-06-12T11:16:00Z\",\n  \"method\": \"card\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.variables.get('baseUrl') !== 'http://127.0.0.1:16868') pm.execution.skipRequest();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cleanup - isolated DB only",
+      "item": [
+        {
+          "name": "PUT goodsgroups/{{g1}} ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/goodsgroups/{{g1}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.name === \"Updated\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE payments/{{rental}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/payments/{{rental}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE payments ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET payments ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE rentals/{{rental}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/rentals/{{rental}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE rentals ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/rentals",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET rentals ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rentals",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE tariffs/{{tariff}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tariffs/{{tariff}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE tariffs ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tariffs",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET tariffs ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tariffs",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE clients/{{client}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clients/{{client}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE clients ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clients",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET clients ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE bikes/{{bike}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bikes/{{bike}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE bikes ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bikes",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET bikes ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bikes",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE categories/{{category}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/categories/{{category}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE categories ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/categories",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET categories ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE goodsgroups/{{g1}} ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/goodsgroups/{{g1}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE goodsgroups ",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": [
+              {
+                "key": "X-Confirm-Delete",
+                "value": "all"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.deleted === 7).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET goodsgroups ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/goodsgroups",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Response data\", () => pm.expect(b.length === 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET goodsgroups/{{g1}} ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/goodsgroups/{{g1}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.variables.get('baseUrl') !== 'http://127.0.0.1:16868') pm.execution.skipRequest();"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
