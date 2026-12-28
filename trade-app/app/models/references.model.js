@@ -13,4 +13,5 @@ module.exports = (db) => {
   link(db.bike, db.rental, "bike_id");
   link(db.client, db.rental, "client_id");
   link(db.tariff, db.rental, "tariff_id");
+  link(db.rental, db.payment, "rental_id", true);
 };

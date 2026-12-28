@@ -11,5 +11,6 @@ db.bike = require("./bike.model")(sequelize, DataTypes);
 db.client = require("./client.model")(sequelize, DataTypes);
 db.tariff = require("./tariff.model")(sequelize, DataTypes);
 db.rental = require("./rental.model")(sequelize, DataTypes);
+db.payment = require("./payment.model")(sequelize, DataTypes);
 require("./references.model")(db);
 module.exports = db;
