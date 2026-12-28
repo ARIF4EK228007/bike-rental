@@ -7,4 +7,6 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
 const tutorials = require("./tutorial.model")(sequelize, DataTypes);
 const db = { sequelize, tutorials };
 db.category = require("./category.model")(sequelize, DataTypes);
+db.bike = require("./bike.model")(sequelize, DataTypes);
+require("./references.model")(db);
 module.exports = db;
